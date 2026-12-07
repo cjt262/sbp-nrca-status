@@ -1,0 +1,7 @@
+id=sbp-nrca-status
+name=SBP_NR_CA 状态
+version=v1.13
+versionCode=14
+author=飞翔的企鹅
+description=[..] 还没检测，重启后自动读取当前状态
+updateJson=https://raw.githubusercontent.com/cjt262/sbp-nrca-status/main/update.json

@@ -1,0 +1,7 @@
+*.zip
+*.log
+status.txt
+.lock/
+.module.prop.new
+.module.prop.bak
+.DS_Store

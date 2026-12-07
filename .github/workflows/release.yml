@@ -1,0 +1,38 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: ver
+        run: |
+          VERSION=$(grep '^version=' module.prop | cut -d= -f2)
+          CODE=$(grep '^versionCode=' module.prop | cut -d= -f2)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "打包版本 $VERSION ($CODE)"
+
+      - name: Package module
+        run: |
+          zip -r "sbp-nrca-status-${{ steps.ver.outputs.version }}.zip" \
+            module.prop service.sh action.sh common.sh customize.sh uninstall.sh
+          unzip -l "sbp-nrca-status-${{ steps.ver.outputs.version }}.zip"
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ steps.ver.outputs.version }}
+          files: sbp-nrca-status-${{ steps.ver.outputs.version }}.zip
+          generate_release_notes: true
